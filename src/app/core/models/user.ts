@@ -3,9 +3,7 @@ export type LoginBody = {
     password: string;
 };
 
-export type RegisterBody = LoginBody & {
-    role: 'admin' | 'client';
-};
+export type RegisterBody = LoginBody;
 
 export type AuthRes = {
     accessToken: string;

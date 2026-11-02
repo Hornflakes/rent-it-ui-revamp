@@ -19,7 +19,7 @@ import { Session } from '@core/services/session';
 import { AuthLayout } from '@features/auth/components/auth-layout/auth-layout';
 import { ErrorDialog } from '@features/auth/components/error-dialog/error-dialog';
 
-type Model = Omit<RegisterBody, 'role'> & {
+type Model = RegisterBody & {
     repeatPassword: string;
 };
 
@@ -74,7 +74,6 @@ export class Register {
         const body: RegisterBody = {
             username: val.username,
             password: val.password,
-            role: 'client',
         };
 
         const res = await this.userApi.register(body);

@@ -1,8 +1,31 @@
-import { provideHttpClient } from '@angular/common/http';
-import { type ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import {
+    type ApplicationConfig,
+    inject,
+    provideAppInitializer,
+    provideBrowserGlobalErrorListeners,
+} from '@angular/core';
 import { provideRouter } from '@angular/router';
+import { UserApi } from '@core/apis/user';
+import { authInterceptor } from '@core/interceptors/auth';
+import { Session } from '@core/services/session';
 import { routes } from './app.routes';
 
+const restoreSession = async (): Promise<void> => {
+    const userApi = inject(UserApi);
+    const session = inject(Session);
+
+    const res = await userApi.refreshToken();
+    if (!res.ok) return;
+
+    session.token.set(res.value.accessToken);
+};
+
 export const appConfig: ApplicationConfig = {
-    providers: [provideBrowserGlobalErrorListeners(), provideRouter(routes), provideHttpClient()],
+    providers: [
+        provideBrowserGlobalErrorListeners(),
+        provideRouter(routes),
+        provideHttpClient(withInterceptors([authInterceptor])),
+        provideAppInitializer(restoreSession),
+    ],
 };

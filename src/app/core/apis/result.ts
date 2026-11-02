@@ -11,11 +11,14 @@ export type Result<T> =
           };
       };
 
-const hasMessage = (body: unknown): body is { message: string } =>
-    typeof body === 'object' &&
-    body !== null &&
-    'message' in body &&
-    typeof body.message === 'string';
+const hasMessage = (body: unknown): body is { message: string } => {
+    return (
+        typeof body === 'object' &&
+        body !== null &&
+        'message' in body &&
+        typeof body.message === 'string'
+    );
+};
 
 export const toResult = async <T>(
     obs: Observable<T>,

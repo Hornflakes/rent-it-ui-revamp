@@ -49,6 +49,7 @@ export class UserApi {
                     withCredentials: true,
                 },
             ),
+            [401],
         );
     }
 }
