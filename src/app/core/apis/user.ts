@@ -15,7 +15,7 @@ export class UserApi {
             this.http.post<AuthRes>(`${this.url}/login`, body, {
                 withCredentials: true,
             }),
-            [401, 403],
+            [401],
         );
     }
 
