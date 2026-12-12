@@ -1,23 +1,9 @@
-import { HttpClient } from '@angular/common/http';
-import { Component, inject } from '@angular/core';
-import { environment } from '@env/environment';
+import { Component } from '@angular/core';
+import { Cars } from '@features/auth/pages/home/components/cars/cars';
 
 @Component({
-    imports: [],
+    imports: [Cars],
     selector: 'app-home',
     templateUrl: './home.html',
 })
-export class Home {
-    private readonly http = inject(HttpClient);
-
-    constructor() {
-        this.fetchCars();
-    }
-
-    protected fetchCars(): void {
-        this.http.get<unknown[]>(`${environment.apiUrl}/cars`).subscribe({
-            next: (cars) => console.log('cars', cars.length),
-            error: (err: unknown) => console.error('cars failed', err),
-        });
-    }
-}
+export class Home {}
