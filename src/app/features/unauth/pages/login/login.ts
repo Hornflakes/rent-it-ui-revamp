@@ -12,8 +12,8 @@ import { Router, RouterLink } from '@angular/router';
 import { UserApi } from '@core/apis/user';
 import type { LoginBody } from '@core/models/user';
 import { Session } from '@core/services/session';
-import { AuthLayout } from '@features/auth/components/auth-layout/auth-layout';
-import { ErrorDialog } from '@features/auth/components/error-dialog/error-dialog';
+import { ErrorDialog } from '@features/unauth/components/error-dialog/error-dialog';
+import { UnauthLayout } from '@features/unauth/components/unauth-layout/unauth-layout';
 
 type Model = LoginBody;
 
@@ -28,7 +28,7 @@ const rules = schema<Model>((path) => {
 });
 
 @Component({
-    imports: [AuthLayout, FormField, FormRoot, RouterLink, ErrorDialog],
+    imports: [UnauthLayout, FormField, FormRoot, RouterLink, ErrorDialog],
     selector: 'app-login',
     templateUrl: './login.html',
 })

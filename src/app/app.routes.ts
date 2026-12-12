@@ -9,7 +9,7 @@ export const routes: Routes = [
     },
     {
         path: '',
-        loadChildren: () => import('@features/auth/auth.routes').then((m) => m.routes),
+        loadChildren: () => import('@features/unauth/unauth.routes').then((m) => m.routes),
         canActivate: [unauthGuard],
     },
     {

@@ -3,11 +3,11 @@ import type { Routes } from '@angular/router';
 export const routes: Routes = [
     {
         path: 'login',
-        loadComponent: () => import('@features/auth/pages/login/login').then((m) => m.Login),
+        loadComponent: () => import('@features/unauth/pages/login/login').then((m) => m.Login),
     },
     {
         path: 'register',
         loadComponent: () =>
-            import('@features/auth/pages/register/register').then((m) => m.Register),
+            import('@features/unauth/pages/register/register').then((m) => m.Register),
     },
 ];
