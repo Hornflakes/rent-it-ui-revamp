@@ -5,4 +5,32 @@
 
 @theme {
     --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+
+    --breakpoint-sm: 36rem;
+    --breakpoint-md: 48rem;
+    --breakpoint-lg: 62rem;
+    --breakpoint-xl: 75rem;
+    --breakpoint-2xl: 87.5rem;
+}
+
+@utility bs-container {
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: 0.75rem;
+
+    @media (width >= 36rem) {
+        max-width: 540px;
+    }
+    @media (width >= 48rem) {
+        max-width: 720px;
+    }
+    @media (width >= 62rem) {
+        max-width: 960px;
+    }
+    @media (width >= 75rem) {
+        max-width: 1140px;
+    }
+    @media (width >= 87.5rem) {
+        max-width: 1320px;
+    }
 }

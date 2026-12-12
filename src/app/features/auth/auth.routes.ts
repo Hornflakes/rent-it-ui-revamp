@@ -1,0 +1,31 @@
+import type { Routes } from '@angular/router';
+import { AuthLayout } from '@features/auth/components/auth-layout/auth-layout';
+
+export const routes: Routes = [
+    {
+        path: '',
+        component: AuthLayout,
+        children: [
+            { path: '', redirectTo: 'home', pathMatch: 'full' },
+            {
+                path: 'home',
+                loadComponent: () => import('@features/auth/pages/home/home').then((m) => m.Home),
+            },
+            {
+                path: 'about',
+                loadComponent: () =>
+                    import('@features/auth/pages/about/about').then((m) => m.About),
+            },
+            {
+                path: 'contact',
+                loadComponent: () =>
+                    import('@features/auth/pages/contact/contact').then((m) => m.Contact),
+            },
+            {
+                path: 'account',
+                loadComponent: () =>
+                    import('@features/auth/pages/account/account').then((m) => m.Account),
+            },
+        ],
+    },
+];

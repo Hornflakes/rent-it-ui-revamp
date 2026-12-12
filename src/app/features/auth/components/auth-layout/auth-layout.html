@@ -1,0 +1,132 @@
+<header class="flex h-12 items-center bg-[#00285f] text-xl/normal text-white">
+    <div class="bs-container">
+        <span class="mr-4">
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 16 16"
+                class="mr-2 inline size-6 fill-white"
+                aria-hidden="true"
+            >
+                <path
+                    fill-rule="evenodd"
+                    d="M1.885.511a1.745 1.745 0 0 1 2.61.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z"
+                />
+            </svg>
+            <a class="text-white hover:text-[#f78b00]" href="tel:+40770696613">+40 770 696 613</a>
+        </span>
+        <span class="mr-4">
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 16 16"
+                class="mr-2 inline size-6 fill-white"
+                aria-hidden="true"
+            >
+                <path
+                    d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71V3.5z"
+                />
+            </svg>
+            <span>Luni-Duminica 06:00-23:00</span>
+        </span>
+        <span class="mr-4">
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 16 16"
+                class="mr-2 inline size-6 fill-white"
+                aria-hidden="true"
+            >
+                <path
+                    d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414.05 3.555ZM0 4.697v7.104l5.803-3.558L0 4.697ZM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586l-1.239-.757Zm3.436-.586L16 11.801V4.697l-5.803 3.546Z"
+                />
+            </svg>
+            <a class="text-white hover:text-[#f78b00]" href="mailto:rent@it.com">rent@it.com</a>
+        </span>
+    </div>
+</header>
+
+<nav class="border-b-3 border-[#00285f] py-2">
+    <div class="bs-container flex flex-wrap items-center justify-between">
+        <span
+            class="mr-4 py-1.25 text-5xl/normal font-medium tracking-tight whitespace-nowrap text-[#0028e1]"
+        >
+            rent<span class="text-[#f78b00]">.it</span>
+        </span>
+
+        <ul class="flex text-[1.75rem]/normal font-semibold tracking-tight">
+            <li class="ml-12">
+                <a
+                    class="block py-2 text-[#0028e1] transition-colors duration-150 ease-in-out hover:text-[#f78b00] aria-[current=page]:pointer-events-none aria-[current=page]:text-[#f78b00]"
+                    routerLink="/home"
+                    routerLinkActive
+                    ariaCurrentWhenActive="page"
+                >
+                    Acasa
+                </a>
+            </li>
+            <li class="ml-12">
+                <a
+                    class="block py-2 text-[#0028e1] transition-colors duration-150 ease-in-out hover:text-[#f78b00] aria-[current=page]:pointer-events-none aria-[current=page]:text-[#f78b00]"
+                    routerLink="/about"
+                    routerLinkActive
+                    ariaCurrentWhenActive="page"
+                >
+                    Despre Noi
+                </a>
+            </li>
+            <li class="ml-12">
+                <a
+                    class="block py-2 text-[#0028e1] transition-colors duration-150 ease-in-out hover:text-[#f78b00] aria-[current=page]:pointer-events-none aria-[current=page]:text-[#f78b00]"
+                    routerLink="/contact"
+                    routerLinkActive
+                    ariaCurrentWhenActive="page"
+                >
+                    Contact
+                </a>
+            </li>
+            <li class="ml-12">
+                <a
+                    class="block py-2 text-[#0028e1] transition-colors duration-150 ease-in-out hover:text-[#f78b00] aria-[current=page]:pointer-events-none aria-[current=page]:text-[#f78b00]"
+                    routerLink="/account"
+                    routerLinkActive
+                    ariaCurrentWhenActive="page"
+                >
+                    Contul meu
+                </a>
+            </li>
+            <li class="ml-6 leading-7">
+                <button
+                    type="button"
+                    class="group block cursor-pointer py-2"
+                    aria-label="Logout"
+                    (click)="logout()"
+                >
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 16 16"
+                        class="inline size-10 fill-[#0028e1] group-hover:hidden"
+                        aria-hidden="true"
+                    >
+                        <path
+                            d="M3 2a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v13h1.5a.5.5 0 0 1 0 1h-13a.5.5 0 0 1 0-1H3V2zm1 13h8V2H4v13z"
+                        />
+                        <path d="M9 9a1 1 0 1 0 2 0 1 1 0 0 0-2 0z" />
+                    </svg>
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 16 16"
+                        class="hidden size-10 fill-[#0028e1] group-hover:inline"
+                        aria-hidden="true"
+                    >
+                        <path
+                            d="M8.5 10c-.276 0-.5-.448-.5-1s.224-1 .5-1 .5.448.5 1-.224 1-.5 1z"
+                        />
+                        <path
+                            d="M10.828.122A.5.5 0 0 1 11 .5V1h.5A1.5 1.5 0 0 1 13 2.5V15h1.5a.5.5 0 0 1 0 1h-13a.5.5 0 0 1 0-1H3V1.5a.5.5 0 0 1 .43-.495l7-1a.5.5 0 0 1 .398.117zM11.5 2H11v13h1V2.5a.5.5 0 0 0-.5-.5zM4 1.934V15h6V1.077l-6 .857z"
+                        />
+                    </svg>
+                </button>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<router-outlet />
