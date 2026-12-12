@@ -1,0 +1,198 @@
+<section
+    class="bg-[rgb(0_40_95/0.5)] bg-[url(/images/background.jpg)] bg-cover bg-position-[0_75%] px-3 pt-20 pb-40 bg-blend-screen"
+>
+    <div class="bs-container">
+        <h1 class="mx-auto mt-0 mb-[0.67em] w-3/4 text-5xl/[1.2] font-medium text-white">
+            Inchiriaza o masina rapid si simplu
+        </h1>
+
+        <form
+            [formRoot]="form"
+            class="mx-auto mt-6 flex w-3/4 flex-col rounded-xl border border-black/12.5 bg-white p-6"
+        >
+            <div class="-mx-3 flex flex-wrap">
+                <div class="relative w-full px-3 sm:w-1/3">
+                    <label for="pick-location">Locatia preluarii</label>
+                    <svg
+                        aria-hidden="true"
+                        viewBox="0 0 16 16"
+                        class="pointer-events-none absolute top-10 left-6 size-4 -scale-x-100 fill-current"
+                    >
+                        <path
+                            d="M9.828.722a.5.5 0 0 1 .354.146l4.95 4.95a.5.5 0 0 1 0 .707c-.48.48-1.072.588-1.503.588-.177 0-.335-.018-.46-.039l-3.134 3.134a5.927 5.927 0 0 1 .16 1.013c.046.702-.032 1.687-.72 2.375a.5.5 0 0 1-.707 0l-2.829-2.828-3.182 3.182c-.195.195-1.219.902-1.414.707-.195-.195.512-1.22.707-1.414l3.182-3.182-2.828-2.829a.5.5 0 0 1 0-.707c.688-.688 1.673-.767 2.375-.72a5.922 5.922 0 0 1 1.013.16l3.134-3.133a2.772 2.772 0 0 1-.04-.461c0-.43.108-1.022.589-1.503a.5.5 0 0 1 .353-.146zm.122 2.112v-.002.002zm0-.002v.002a.5.5 0 0 1-.122.51L6.293 6.878a.5.5 0 0 1-.511.12H5.78l-.014-.004a4.507 4.507 0 0 0-.288-.076 4.922 4.922 0 0 0-.765-.116c-.422-.028-.836.008-1.175.15l5.51 5.509c.141-.34.177-.753.149-1.175a4.924 4.924 0 0 0-.192-1.054l-.004-.013v-.001a.5.5 0 0 1 .12-.512l3.536-3.535a.5.5 0 0 1 .532-.115l.096.022c.087.017.208.034.344.034.114 0 .23-.011.343-.04L9.927 2.028c-.029.113-.04.23-.04.343a1.779 1.779 0 0 0 .062.46z"
+                        />
+                    </svg>
+                    <select
+                        id="pick-location"
+                        [formField]="form.pickLocation"
+                        [attr.aria-invalid]="submitted() && form.pickLocation().invalid()"
+                        class="block h-12 w-full select-chevron rounded border border-[#ced4da] bg-white py-1.5 pr-9 pl-8 text-base/normal text-[#212529] transition-[border-color,box-shadow] duration-150 ease-in-out focus:border-[#86b7fe] focus:ring-4 focus:ring-[#0d6efd]/25 focus:outline-none aria-invalid:bg-[#f8d7da]"
+                    >
+                        @for (location of locations; track location) {
+                            <option [value]="location">{{ location }}</option>
+                        }
+                    </select>
+                </div>
+                <div class="relative w-full px-3 sm:w-1/3">
+                    <label for="pick-time">Ora preluarii</label>
+                    <svg
+                        aria-hidden="true"
+                        viewBox="0 0 16 16"
+                        class="pointer-events-none absolute top-10 left-6 size-4 fill-current"
+                    >
+                        <path
+                            d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71V3.5z"
+                        />
+                        <path
+                            d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0z"
+                        />
+                    </svg>
+                    <select
+                        id="pick-time"
+                        [formField]="form.pickTime"
+                        [attr.aria-invalid]="submitted() && form.pickTime().invalid()"
+                        class="block h-12 w-full select-chevron rounded border border-[#ced4da] bg-white py-1.5 pr-9 pl-8 text-base/normal text-[#212529] transition-[border-color,box-shadow] duration-150 ease-in-out focus:border-[#86b7fe] focus:ring-4 focus:ring-[#0d6efd]/25 focus:outline-none aria-invalid:bg-[#f8d7da]"
+                    >
+                        @for (time of times; track time) {
+                            <option [value]="time">{{ time }}</option>
+                        }
+                    </select>
+                </div>
+                <div class="relative w-full px-3 sm:w-1/3">
+                    <label for="pick-date">Data preluarii</label>
+                    <svg
+                        aria-hidden="true"
+                        viewBox="0 0 16 16"
+                        class="pointer-events-none absolute top-10 left-6 size-4 fill-current"
+                    >
+                        <path
+                            d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5zM2 2a1 1 0 0 0-1 1v1h14V3a1 1 0 0 0-1-1H2zm13 3H1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V5z"
+                        />
+                        <path
+                            d="M11 7.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm-3 0a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm-2 3a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm-3 0a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1z"
+                        />
+                    </svg>
+                    <input
+                        id="pick-date"
+                        type="text"
+                        readonly
+                        [formField]="form.pickDate"
+                        [matDatepicker]="pickPicker"
+                        [min]="today"
+                        [attr.aria-invalid]="submitted() && form.pickDate().invalid()"
+                        (click)="pickPicker.open()"
+                        (dateChange)="adjustLeaveDate()"
+                        class="block h-12 w-full cursor-pointer rounded border border-[#ced4da] bg-white py-1.5 pr-3 pl-9 text-base/normal text-[#212529] transition-[border-color,box-shadow] duration-150 ease-in-out focus:border-[#86b7fe] focus:ring-4 focus:ring-[#0d6efd]/25 focus:outline-none aria-invalid:bg-[#f8d7da]"
+                    />
+                    <mat-datepicker #pickPicker />
+                </div>
+            </div>
+            <div class="-mx-3 mt-4 flex flex-wrap">
+                <div class="relative w-full px-3 sm:w-1/3">
+                    <label for="leave-location">Locatia predarii</label>
+                    <svg
+                        aria-hidden="true"
+                        viewBox="0 0 16 16"
+                        class="pointer-events-none absolute top-10 left-6 size-4 -scale-x-100 fill-current"
+                    >
+                        <path
+                            d="M9.828.722a.5.5 0 0 1 .354.146l4.95 4.95a.5.5 0 0 1 0 .707c-.48.48-1.072.588-1.503.588-.177 0-.335-.018-.46-.039l-3.134 3.134a5.927 5.927 0 0 1 .16 1.013c.046.702-.032 1.687-.72 2.375a.5.5 0 0 1-.707 0l-2.829-2.828-3.182 3.182c-.195.195-1.219.902-1.414.707-.195-.195.512-1.22.707-1.414l3.182-3.182-2.828-2.829a.5.5 0 0 1 0-.707c.688-.688 1.673-.767 2.375-.72a5.922 5.922 0 0 1 1.013.16l3.134-3.133a2.772 2.772 0 0 1-.04-.461c0-.43.108-1.022.589-1.503a.5.5 0 0 1 .353-.146zm.122 2.112v-.002.002zm0-.002v.002a.5.5 0 0 1-.122.51L6.293 6.878a.5.5 0 0 1-.511.12H5.78l-.014-.004a4.507 4.507 0 0 0-.288-.076 4.922 4.922 0 0 0-.765-.116c-.422-.028-.836.008-1.175.15l5.51 5.509c.141-.34.177-.753.149-1.175a4.924 4.924 0 0 0-.192-1.054l-.004-.013v-.001a.5.5 0 0 1 .12-.512l3.536-3.535a.5.5 0 0 1 .532-.115l.096.022c.087.017.208.034.344.034.114 0 .23-.011.343-.04L9.927 2.028c-.029.113-.04.23-.04.343a1.779 1.779 0 0 0 .062.46z"
+                        />
+                    </svg>
+                    <select
+                        id="leave-location"
+                        [formField]="form.leaveLocation"
+                        [attr.aria-invalid]="submitted() && form.leaveLocation().invalid()"
+                        class="block h-12 w-full select-chevron rounded border border-[#ced4da] bg-white py-1.5 pr-9 pl-8 text-base/normal text-[#212529] transition-[border-color,box-shadow] duration-150 ease-in-out focus:border-[#86b7fe] focus:ring-4 focus:ring-[#0d6efd]/25 focus:outline-none aria-invalid:bg-[#f8d7da]"
+                    >
+                        @for (location of locations; track location) {
+                            <option [value]="location">{{ location }}</option>
+                        }
+                    </select>
+                </div>
+                <div class="relative w-full px-3 sm:w-1/3">
+                    <label for="leave-time">Ora predarii</label>
+                    <svg
+                        aria-hidden="true"
+                        viewBox="0 0 16 16"
+                        class="pointer-events-none absolute top-10 left-6 size-4 fill-current"
+                    >
+                        <path
+                            d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71V3.5z"
+                        />
+                        <path
+                            d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0z"
+                        />
+                    </svg>
+                    <select
+                        id="leave-time"
+                        [formField]="form.leaveTime"
+                        [attr.aria-invalid]="submitted() && form.leaveTime().invalid()"
+                        class="block h-12 w-full select-chevron rounded border border-[#ced4da] bg-white py-1.5 pr-9 pl-8 text-base/normal text-[#212529] transition-[border-color,box-shadow] duration-150 ease-in-out focus:border-[#86b7fe] focus:ring-4 focus:ring-[#0d6efd]/25 focus:outline-none aria-invalid:bg-[#f8d7da]"
+                    >
+                        @for (time of times; track time) {
+                            <option [value]="time">{{ time }}</option>
+                        }
+                    </select>
+                </div>
+                <div class="relative w-full px-3 sm:w-1/3">
+                    <label for="leave-date">Data predarii</label>
+                    <svg
+                        aria-hidden="true"
+                        viewBox="0 0 16 16"
+                        class="pointer-events-none absolute top-10 left-6 size-4 fill-current"
+                    >
+                        <path
+                            d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5zM2 2a1 1 0 0 0-1 1v1h14V3a1 1 0 0 0-1-1H2zm13 3H1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V5z"
+                        />
+                        <path
+                            d="M11 7.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm-3 0a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm-2 3a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm-3 0a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1z"
+                        />
+                    </svg>
+                    <input
+                        id="leave-date"
+                        type="text"
+                        readonly
+                        [formField]="form.leaveDate"
+                        [matDatepicker]="leavePicker"
+                        [min]="form.pickDate().value()"
+                        [attr.aria-invalid]="submitted() && form.leaveDate().invalid()"
+                        (click)="leavePicker.open()"
+                        class="block h-12 w-full cursor-pointer rounded border border-[#ced4da] bg-white py-1.5 pr-3 pl-9 text-base/normal text-[#212529] transition-[border-color,box-shadow] duration-150 ease-in-out focus:border-[#86b7fe] focus:ring-4 focus:ring-[#0d6efd]/25 focus:outline-none aria-invalid:bg-[#f8d7da]"
+                    />
+                    <mat-datepicker #leavePicker />
+                </div>
+            </div>
+
+            @if (submitted() && form().invalid()) {
+                <div
+                    role="alert"
+                    class="mt-6 rounded border border-[#f5c2c7] bg-[#f8d7da] p-4 text-[1.75rem]/normal text-[#842029]"
+                >
+                    @for (error of form.pickTime().errors(); track $index) {
+                        <p>{{ error.message }}</p>
+                    }
+                    @for (error of form.leaveTime().errors(); track $index) {
+                        <p>{{ error.message }}</p>
+                    }
+                </div>
+            }
+
+            <button
+                type="submit"
+                class="relative mt-6 h-12 w-36 cursor-pointer rounded border-2 border-[#0028e1] bg-[#0028e1] px-3 py-1.5 text-xl/normal font-bold text-white transition-colors duration-400 hover:bg-transparent hover:text-[#0028e1] focus-visible:ring-4 focus-visible:ring-[#0d6efd]/50 focus-visible:outline-none"
+            >
+                <svg
+                    aria-hidden="true"
+                    viewBox="0 0 16 16"
+                    class="absolute top-3 left-4 size-5 -scale-x-100 fill-current"
+                >
+                    <path
+                        d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"
+                    />
+                </svg>
+                Cauta
+            </button>
+        </form>
+    </div>
+</section>

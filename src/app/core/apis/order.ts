@@ -1,0 +1,42 @@
+import { HttpClient, httpResource, type HttpResourceRef } from '@angular/common/http';
+import { inject, Service } from '@angular/core';
+import { type Result, toResult } from '@core/apis/result';
+import type { CreateOrderBody, Order, UpdateOrderBody } from '@core/models/order';
+import { environment } from '@env/environment';
+
+@Service()
+export class OrderApi {
+    private readonly http = inject(HttpClient);
+
+    private readonly url = `${environment.apiUrl}/orders`;
+
+    getAll(): HttpResourceRef<Order[]> {
+        return httpResource<Order[]>(
+            () => ({
+                url: this.url,
+            }),
+            {
+                defaultValue: [],
+            },
+        );
+    }
+
+    create(body: CreateOrderBody): Promise<Result<Order>> {
+        return toResult(this.http.post<Order>(this.url, body));
+    }
+
+    update(body: UpdateOrderBody): Promise<Result<Order>> {
+        return toResult(this.http.patch<Order>(this.url, body), [404]);
+    }
+
+    delete(id: string): Promise<Result<void>> {
+        return toResult(
+            this.http.delete<void>(this.url, {
+                body: {
+                    _id: id,
+                },
+            }),
+            [404],
+        );
+    }
+}

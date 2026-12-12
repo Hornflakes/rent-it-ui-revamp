@@ -7,7 +7,7 @@ import { environment } from '@env/environment';
 export class CarApi {
     private readonly url = `${environment.apiUrl}/cars`;
 
-    readonly cars = httpResource<Car[]>(
+    readonly all = httpResource<Car[]>(
         () => ({
             url: this.url,
         }),

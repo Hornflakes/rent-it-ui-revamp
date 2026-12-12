@@ -18,7 +18,7 @@ export class Cars {
 
     private readonly slider = viewChild.required<ElementRef<HTMLDivElement>>('slider');
 
-    protected readonly cars = this.carApi.cars;
+    protected readonly cars = this.carApi.all;
 
     private dragging = false;
     private startX = 0;
