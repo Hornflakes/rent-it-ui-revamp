@@ -1,1 +1,49 @@
-<p>account works!</p>
+<div class="bs-container">
+    <section class="mt-12 flex flex-col">
+        <h1 class="mb-[0.67em] text-[2rem]/[1.2] font-medium">Informatii cont</h1>
+        <p class="mb-4 text-xl/normal">
+            <span class="font-bold">Nume utilizator:</span> {{ username() }}
+        </p>
+    </section>
+
+    @for (section of sections(); track section.title) {
+        @if (section.orders.length) {
+            <section class="mt-12 flex flex-col">
+                <h1 class="mb-[0.67em] text-[2rem]/[1.2] font-medium">{{ section.title }}</h1>
+                @for (order of section.orders; track order._id; let i = $index) {
+                    <div class="mb-6 flex flex-col gap-4">
+                        <p class="text-[1.75rem]/normal font-medium">Inchirierea {{ i + 1 }}</p>
+                        <p><span class="font-bold">Masina:</span> {{ carName(order) }}</p>
+                        <p>
+                            <span class="font-bold">Locatia preluarii:</span>
+                            {{ order.pickLocation }}
+                        </p>
+                        <p><span class="font-bold">Ora preluarii:</span> {{ order.pickTime }}</p>
+                        <p>
+                            <span class="font-bold">Data preluarii:</span>
+                            {{ order.pickDate | date: 'dd.MM.yyyy' : 'UTC' }}
+                        </p>
+                        <p>
+                            <span class="font-bold">Locatia predarii:</span>
+                            {{ order.leaveLocation }}
+                        </p>
+                        <p><span class="font-bold">Ora predarii:</span> {{ order.leaveTime }}</p>
+                        <p>
+                            <span class="font-bold">Data predarii:</span>
+                            {{ order.leaveDate | date: 'dd.MM.yyyy' : 'UTC' }}
+                        </p>
+                        @if (canCancel(order)) {
+                            <button
+                                type="button"
+                                class="cursor-pointer self-start rounded border border-[#dc3545] bg-[#dc3545] px-3 py-1.5 text-xl/normal text-white transition-[background-color,border-color,box-shadow] duration-150 ease-in-out hover:border-[#b02a37] hover:bg-[#bb2d3b] focus-visible:ring-4 focus-visible:ring-[#e15361]/50 focus-visible:outline-none"
+                                (click)="cancel(order)"
+                            >
+                                Anuleaza
+                            </button>
+                        }
+                    </div>
+                }
+            </section>
+        }
+    }
+</div>

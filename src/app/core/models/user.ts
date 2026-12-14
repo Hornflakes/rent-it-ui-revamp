@@ -8,3 +8,9 @@ export type RegisterBody = LoginBody;
 export type AuthRes = {
     accessToken: string;
 };
+
+export type AccessTokenPayload = {
+    id: string;
+    username: string;
+    role: string;
+};
