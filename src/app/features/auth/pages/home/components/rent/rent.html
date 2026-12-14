@@ -167,7 +167,7 @@
             @if (submitted() && form().invalid()) {
                 <div
                     role="alert"
-                    class="mt-6 rounded border border-[#f5c2c7] bg-[#f8d7da] p-4 text-[1.75rem]/normal text-[#842029]"
+                    class="mt-6 rounded border border-[#f5c2c7] bg-[#f8d7da] p-4 text-xl/normal text-[#842029]"
                 >
                     @for (error of form.pickTime().errors(); track $index) {
                         <p>{{ error.message }}</p>

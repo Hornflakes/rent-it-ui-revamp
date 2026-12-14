@@ -16,7 +16,7 @@ import { Router, RouterLink } from '@angular/router';
 import { UserApi } from '@core/apis/user';
 import type { RegisterBody } from '@core/models/user';
 import { Session } from '@core/services/session';
-import { ErrorDialog } from '@features/unauth/components/error-dialog/error-dialog';
+import { ErrorDialog } from '@shared/components/error-dialog/error-dialog';
 import { UnauthLayout } from '@features/unauth/components/unauth-layout/unauth-layout';
 
 type Model = RegisterBody & {

@@ -1,15 +1,9 @@
-import { CurrencyPipe } from '@angular/common';
 import { Component, type ElementRef, inject, viewChild } from '@angular/core';
 import { CarApi } from '@core/apis/car';
-
-const carImages: Readonly<Partial<Record<string, string>>> = {
-    'Volkswagen Polo': '/images/polo.jpg',
-    'Skoda Octavia': '/images/skoda.jpg',
-    'Mercedes GLE': '/images/gle.jpg',
-};
+import { CarCard } from '@features/auth/components/car-card/car-card';
 
 @Component({
-    imports: [CurrencyPipe],
+    imports: [CarCard],
     selector: 'app-cars',
     templateUrl: './cars.html',
 })
@@ -41,9 +35,5 @@ export class Cars {
 
     protected stopDrag(): void {
         this.dragging = false;
-    }
-
-    protected carImage(name: string): string {
-        return carImages[name] ?? '';
     }
 }

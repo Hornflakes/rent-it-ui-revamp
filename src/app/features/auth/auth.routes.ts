@@ -12,6 +12,11 @@ export const routes: Routes = [
                 loadComponent: () => import('@features/auth/pages/home/home').then((m) => m.Home),
             },
             {
+                path: 'choose/:id',
+                loadComponent: () =>
+                    import('@features/auth/pages/choose/choose').then((m) => m.Choose),
+            },
+            {
                 path: 'about',
                 loadComponent: () =>
                     import('@features/auth/pages/about/about').then((m) => m.About),

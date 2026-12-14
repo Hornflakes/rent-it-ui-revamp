@@ -5,7 +5,7 @@ import {
     provideAppInitializer,
     provideBrowserGlobalErrorListeners,
 } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { UserApi } from '@core/apis/user';
 import { authInterceptor } from '@core/interceptors/auth';
 import { Session } from '@core/services/session';
@@ -24,7 +24,7 @@ const restoreSession = async (): Promise<void> => {
 export const appConfig: ApplicationConfig = {
     providers: [
         provideBrowserGlobalErrorListeners(),
-        provideRouter(routes),
+        provideRouter(routes, withComponentInputBinding()),
         provideHttpClient(withInterceptors([authInterceptor])),
         provideAppInitializer(restoreSession),
     ],

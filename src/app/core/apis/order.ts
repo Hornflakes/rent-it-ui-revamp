@@ -1,6 +1,7 @@
 import { HttpClient, httpResource, type HttpResourceRef } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { type Result, toResult } from '@core/apis/result';
+import type { Car } from '@core/models/car';
 import type { CreateOrderBody, Order, UpdateOrderBody } from '@core/models/order';
 import { environment } from '@env/environment';
 
@@ -21,12 +22,23 @@ export class OrderApi {
         );
     }
 
+    getAvailableCars(id: () => string): HttpResourceRef<Car[]> {
+        return httpResource<Car[]>(
+            () => ({
+                url: `${this.url}/${id()}/available-cars`,
+            }),
+            {
+                defaultValue: [],
+            },
+        );
+    }
+
     create(body: CreateOrderBody): Promise<Result<Order>> {
         return toResult(this.http.post<Order>(this.url, body));
     }
 
     update(body: UpdateOrderBody): Promise<Result<Order>> {
-        return toResult(this.http.patch<Order>(this.url, body), [404]);
+        return toResult(this.http.patch<Order>(this.url, body), [404, 409]);
     }
 
     delete(id: string): Promise<Result<void>> {
