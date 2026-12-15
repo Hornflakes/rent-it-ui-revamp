@@ -4,10 +4,17 @@ import { CarApi } from '@core/apis/car';
 import { OrderApi } from '@core/apis/order';
 import type { Order } from '@core/models/order';
 import { Session } from '@core/services/session';
-import { toDateString } from '@utils/date';
 
-const dayOf = (isoDate: string): string => {
-    return isoDate.slice(0, 10);
+const toLocalTime = (isoDate: string, time: string): number => {
+    return new Date(`${isoDate.slice(0, 10)}T${time}`).getTime();
+};
+
+const pickAt = (order: Order): number => {
+    return toLocalTime(order.pickDate, order.pickTime);
+};
+
+const leaveAt = (order: Order): number => {
+    return toLocalTime(order.leaveDate, order.leaveTime);
 };
 
 @Component({
@@ -20,7 +27,7 @@ export class Account {
     private readonly orderApi = inject(OrderApi);
     private readonly carApi = inject(CarApi);
 
-    private readonly today = toDateString(new Date());
+    private readonly now = Date.now();
 
     protected readonly username = computed(() => this.session.user()?.username ?? '');
 
@@ -39,14 +46,14 @@ export class Account {
             {
                 title: 'Inchirieri curente',
                 orders: booked
-                    .filter((order) => dayOf(order.leaveDate) >= this.today)
-                    .sort((a, b) => a.pickDate.localeCompare(b.pickDate)),
+                    .filter((order) => leaveAt(order) > this.now)
+                    .sort((a, b) => pickAt(a) - pickAt(b)),
             },
             {
                 title: 'Inchirieri anterioare',
                 orders: booked
-                    .filter((order) => dayOf(order.leaveDate) < this.today)
-                    .sort((a, b) => b.pickDate.localeCompare(a.pickDate)),
+                    .filter((order) => leaveAt(order) <= this.now)
+                    .sort((a, b) => pickAt(b) - pickAt(a)),
             },
         ];
     });
@@ -61,7 +68,7 @@ export class Account {
     }
 
     protected canCancel(order: Order): boolean {
-        return dayOf(order.pickDate) >= this.today;
+        return pickAt(order) > this.now;
     }
 
     protected async cancel(order: Order): Promise<void> {
