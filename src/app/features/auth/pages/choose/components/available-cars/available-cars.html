@@ -3,7 +3,7 @@
     @if (list.length) {
         <div class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,26.25rem),1fr))] gap-4">
             @for (car of list; track car._id) {
-                <app-car-card [car]="car">
+                <app-car-card [car]="car" [priority]="$first">
                     <button
                         type="button"
                         class="cursor-pointer rounded border border-[#ffc107] bg-[#ffc107] px-3 py-1.5 text-xl/normal text-black transition-[background-color,border-color,box-shadow] duration-150 ease-in-out hover:border-[#ffc720] hover:bg-[#ffca2c] focus-visible:ring-4 focus-visible:ring-[#d9a406]/50 focus-visible:outline-none"

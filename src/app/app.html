@@ -1,1 +1,7 @@
+@if (navigating()) {
+    <mat-progress-bar
+        mode="indeterminate"
+        class="fixed! inset-x-0 top-0 z-50 delay-200! [--mat-progress-bar-active-indicator-color:#f78b00]! [--mat-progress-bar-active-indicator-height:2px]! [--mat-progress-bar-track-color:transparent]! [--mat-progress-bar-track-height:2px]! starting:opacity-0"
+    />
+}
 <router-outlet />

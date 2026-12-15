@@ -9,6 +9,7 @@ import {
     type TreeValidationResult,
     validate,
 } from '@angular/forms/signals';
+import { NgOptimizedImage } from '@angular/common';
 import { MAT_DATE_LOCALE, provideNativeDateAdapter } from '@angular/material/core';
 import { MatDatepicker, MatDatepickerInput } from '@angular/material/datepicker';
 import { Router } from '@angular/router';
@@ -74,7 +75,7 @@ const rules = schema<Model>((path) => {
 });
 
 @Component({
-    imports: [FormField, FormRoot, MatDatepicker, MatDatepickerInput],
+    imports: [FormField, FormRoot, MatDatepicker, MatDatepickerInput, NgOptimizedImage],
     providers: [
         provideNativeDateAdapter(),
         {

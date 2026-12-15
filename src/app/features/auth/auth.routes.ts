@@ -5,6 +5,7 @@ export const routes: Routes = [
     {
         path: '',
         component: AuthLayout,
+        // small pages (about, contact, account, choose) could use `component` instead of `loadComponent` to skip a round trip
         children: [
             { path: '', redirectTo: 'home', pathMatch: 'full' },
             {

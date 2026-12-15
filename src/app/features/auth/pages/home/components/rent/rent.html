@@ -1,6 +1,13 @@
-<section
-    class="bg-[rgb(0_40_95/0.5)] bg-[url(/images/background.jpg)] bg-cover bg-position-[0_75%] px-3 pt-20 pb-40 bg-blend-screen"
->
+<section class="relative isolate px-3 pt-20 pb-40">
+    <img
+        ngSrc="/images/background.avif"
+        fill
+        priority
+        alt=""
+        class="-z-10 object-cover object-[0_75%]"
+    />
+    <div class="absolute inset-0 -z-10 bg-[rgb(0_40_95/0.5)] mix-blend-screen"></div>
+
     <div class="bs-container">
         <h1 class="mx-auto mt-0 mb-[0.67em] w-3/4 text-5xl/[1.2] font-medium text-white">
             Inchiriaza o masina rapid si simplu

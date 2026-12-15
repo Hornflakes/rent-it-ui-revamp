@@ -1,4 +1,4 @@
-import { CurrencyPipe } from '@angular/common';
+import { CurrencyPipe, NgOptimizedImage } from '@angular/common';
 import { Component, computed, input } from '@angular/core';
 import type { Car } from '@core/models/car';
 
@@ -9,7 +9,7 @@ const carImages: Readonly<Partial<Record<string, string>>> = {
 };
 
 @Component({
-    imports: [CurrencyPipe],
+    imports: [CurrencyPipe, NgOptimizedImage],
     selector: 'app-car-card',
     templateUrl: './car-card.html',
     host: {
@@ -18,8 +18,9 @@ const carImages: Readonly<Partial<Record<string, string>>> = {
 })
 export class CarCard {
     readonly car = input.required<Car>();
+    readonly priority = input(false);
 
     protected readonly image = computed(() => {
-        return carImages[this.car().name] ?? '';
+        return carImages[this.car().name];
     });
 }

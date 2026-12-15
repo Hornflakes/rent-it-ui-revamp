@@ -5,7 +5,11 @@ import {
     provideAppInitializer,
     provideBrowserGlobalErrorListeners,
 } from '@angular/core';
-import { provideRouter, withComponentInputBinding } from '@angular/router';
+import {
+    provideRouter,
+    withComponentInputBinding,
+    withExperimentalPlatformNavigation,
+} from '@angular/router';
 import { UserApi } from '@core/apis/user';
 import { authInterceptor } from '@core/interceptors/auth';
 import { Session } from '@core/services/session';
@@ -21,10 +25,12 @@ const restoreSession = async (): Promise<void> => {
     session.token.set(res.value.accessToken);
 };
 
+const platformNavigation = 'navigation' in window ? [withExperimentalPlatformNavigation()] : [];
+
 export const appConfig: ApplicationConfig = {
     providers: [
         provideBrowserGlobalErrorListeners(),
-        provideRouter(routes, withComponentInputBinding()),
+        provideRouter(routes, withComponentInputBinding(), ...platformNavigation),
         provideHttpClient(withInterceptors([authInterceptor])),
         provideAppInitializer(restoreSession),
     ],
