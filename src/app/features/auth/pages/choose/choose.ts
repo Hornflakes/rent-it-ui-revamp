@@ -12,9 +12,10 @@ import { OrderApi } from '@core/apis/order';
 import type { Car } from '@core/models/car';
 import { AvailableCars } from '@features/auth/pages/choose/components/available-cars/available-cars';
 import { ErrorDialog } from '@shared/components/error-dialog/error-dialog';
+import { ResourceError } from '@shared/components/resource-error/resource-error';
 
 @Component({
-    imports: [AvailableCars, ErrorDialog, RouterLink],
+    imports: [AvailableCars, ErrorDialog, ResourceError, RouterLink],
     selector: 'app-choose',
     templateUrl: './choose.html',
 })

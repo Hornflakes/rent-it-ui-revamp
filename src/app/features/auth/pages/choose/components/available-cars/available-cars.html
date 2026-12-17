@@ -1,4 +1,10 @@
-@if (cars.hasValue() && !cars.isLoading()) {
+@if (cars.error()) {
+    <app-resource-error
+        message="Nu am putut incarca masinile disponibile"
+        [retrying]="cars.isLoading()"
+        (retry)="cars.reload()"
+    />
+} @else if (cars.hasValue() && !cars.isLoading()) {
     @let list = cars.value();
     @if (list.length) {
         <div class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,26.25rem),1fr))] gap-4">

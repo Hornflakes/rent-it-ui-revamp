@@ -1,0 +1,9 @@
+<p>{{ message() }}</p>
+<button
+    type="button"
+    class="cursor-pointer rounded border border-[#dc3545] px-3 py-1.5 text-[#dc3545] transition-[background-color,color,box-shadow] duration-150 ease-in-out hover:bg-[#dc3545] hover:text-white focus-visible:ring-4 focus-visible:ring-[#dc3545]/50 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-65"
+    [disabled]="retrying()"
+    (click)="retry.emit()"
+>
+    Reincearca
+</button>

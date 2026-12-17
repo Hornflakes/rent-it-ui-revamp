@@ -1,9 +1,10 @@
 import { Component, type ElementRef, inject, viewChild } from '@angular/core';
 import { CarApi } from '@core/apis/car';
 import { CarCard } from '@features/auth/components/car-card/car-card';
+import { ResourceError } from '@shared/components/resource-error/resource-error';
 
 @Component({
-    imports: [CarCard],
+    imports: [CarCard, ResourceError],
     selector: 'app-cars',
     templateUrl: './cars.html',
 })

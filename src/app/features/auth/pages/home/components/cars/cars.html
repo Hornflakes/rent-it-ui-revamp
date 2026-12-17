@@ -2,22 +2,30 @@
     <div class="bs-container">
         <h1 class="mb-[0.67em] text-center text-5xl/[1.2]">Masinile noastre</h1>
 
-        <div
-            #slider
-            class="cursor-grab scrollbar-none overflow-auto select-none active:cursor-grabbing"
-            (mousedown)="startDrag($event)"
-            (mousemove)="drag($event)"
-            (mouseup)="stopDrag()"
-            (mouseleave)="stopDrag()"
-        >
-            @if (cars.hasValue()) {
-                @let list = cars.value();
-                <div class="grid w-max auto-cols-fr grid-flow-col gap-4">
-                    @for (car of list.concat(list); track $index) {
-                        <app-car-card [car]="car" />
-                    }
-                </div>
-            }
-        </div>
+        @if (cars.error()) {
+            <app-resource-error
+                message="Nu am putut incarca masinile"
+                [retrying]="cars.isLoading()"
+                (retry)="cars.reload()"
+            />
+        } @else {
+            <div
+                #slider
+                class="cursor-grab scrollbar-none overflow-auto select-none active:cursor-grabbing"
+                (mousedown)="startDrag($event)"
+                (mousemove)="drag($event)"
+                (mouseup)="stopDrag()"
+                (mouseleave)="stopDrag()"
+            >
+                @if (cars.hasValue()) {
+                    @let list = cars.value();
+                    <div class="grid w-max auto-cols-fr grid-flow-col gap-4">
+                        @for (car of list.concat(list); track $index) {
+                            <app-car-card [car]="car" />
+                        }
+                    </div>
+                }
+            </div>
+        }
     </div>
 </section>

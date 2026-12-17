@@ -2,9 +2,10 @@ import { Component, inject, input, output } from '@angular/core';
 import { OrderApi } from '@core/apis/order';
 import type { Car } from '@core/models/car';
 import { CarCard } from '@features/auth/components/car-card/car-card';
+import { ResourceError } from '@shared/components/resource-error/resource-error';
 
 @Component({
-    imports: [CarCard],
+    imports: [CarCard, ResourceError],
     selector: 'app-available-cars',
     templateUrl: './available-cars.html',
 })

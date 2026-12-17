@@ -4,6 +4,7 @@ import { CarApi } from '@core/apis/car';
 import { OrderApi } from '@core/apis/order';
 import type { Order } from '@core/models/order';
 import { Session } from '@core/services/session';
+import { ResourceError } from '@shared/components/resource-error/resource-error';
 
 const toLocalTime = (isoDate: string, time: string): number => {
     return new Date(`${isoDate.slice(0, 10)}T${time}`).getTime();
@@ -18,7 +19,7 @@ const leaveAt = (order: Order): number => {
 };
 
 @Component({
-    imports: [DatePipe],
+    imports: [DatePipe, ResourceError],
     selector: 'app-account',
     templateUrl: './account.html',
 })
@@ -65,6 +66,22 @@ export class Account {
 
     protected carName(order: Order): string {
         return this.carNames().get(order.carId ?? '') ?? '';
+    }
+
+    protected readonly loadFailed = computed(() => {
+        return !!this.orders.error() || !!this.carApi.all.error();
+    });
+    protected readonly reloading = computed(() => {
+        return this.orders.isLoading() || this.carApi.all.isLoading();
+    });
+
+    protected reload(): void {
+        if (this.orders.error()) {
+            this.orders.reload();
+        }
+        if (this.carApi.all.error()) {
+            this.carApi.all.reload();
+        }
     }
 
     protected readonly cancelling = signal<ReadonlySet<string>>(new Set());
