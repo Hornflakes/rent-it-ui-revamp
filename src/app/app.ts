@@ -2,6 +2,7 @@ import { Component, computed, inject } from '@angular/core';
 import { MatProgressBar } from '@angular/material/progress-bar';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { Router, RouterOutlet } from '@angular/router';
+import { ErrorToast } from '@core/services/error-toast';
 import { Loading } from '@core/services/loading';
 
 @Component({
@@ -14,4 +15,5 @@ export class App {
 
     protected readonly navigating = computed(() => !!this.router.currentNavigation());
     protected readonly loading = inject(Loading);
+    protected readonly errorToast = inject(ErrorToast);
 }

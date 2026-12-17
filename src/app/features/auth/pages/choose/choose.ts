@@ -45,7 +45,7 @@ export class Choose implements OnDestroy {
             return;
         }
 
-        void this.orderApi.delete(order._id, { silent: true });
+        this.orderApi.delete(order._id, { silent: true }).catch(() => undefined);
     }
 
     protected async rent(car: Car): Promise<void> {

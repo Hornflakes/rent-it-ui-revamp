@@ -6,6 +6,13 @@ import { Session } from '@core/services/session';
 import { environment } from '@env/environment';
 import { catchError, from, switchMap, throwError } from 'rxjs';
 
+export class SessionExpiredError extends Error {
+    constructor() {
+        super('Session expired');
+        this.name = 'SessionExpiredError';
+    }
+}
+
 const usersUrl = environment.apiUrl + '/users/';
 
 let refreshing: Promise<string> | null = null;
@@ -21,7 +28,7 @@ const refreshOnce = (userApi: UserApi, session: Session, router: Router): Promis
             if (!res.ok) {
                 session.logout();
                 void router.navigateByUrl('/login');
-                throw new Error('Session expired');
+                throw new SessionExpiredError();
             }
 
             const t = res.value.accessToken;

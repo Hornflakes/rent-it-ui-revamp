@@ -1,6 +1,7 @@
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import {
     type ApplicationConfig,
+    ErrorHandler,
     inject,
     provideAppInitializer,
     provideBrowserGlobalErrorListeners,
@@ -11,6 +12,7 @@ import {
     withExperimentalPlatformNavigation,
 } from '@angular/router';
 import { UserApi } from '@core/apis/user';
+import { AppErrorHandler } from '@core/handlers/error';
 import { authInterceptor } from '@core/interceptors/auth';
 import { loadingInterceptor } from '@core/interceptors/loading';
 import { Session } from '@core/services/session';
@@ -31,6 +33,7 @@ const platformNavigation = 'navigation' in window ? [withExperimentalPlatformNav
 export const appConfig: ApplicationConfig = {
     providers: [
         provideBrowserGlobalErrorListeners(),
+        { provide: ErrorHandler, useClass: AppErrorHandler },
         provideRouter(routes, withComponentInputBinding(), ...platformNavigation),
         provideHttpClient(withInterceptors([loadingInterceptor, authInterceptor])),
         provideAppInitializer(restoreSession),
