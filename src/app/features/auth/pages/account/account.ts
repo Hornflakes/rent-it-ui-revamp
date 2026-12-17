@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { CarApi } from '@core/apis/car';
 import { OrderApi } from '@core/apis/order';
 import type { Order } from '@core/models/order';
@@ -67,14 +67,25 @@ export class Account {
         return this.carNames().get(order.carId ?? '') ?? '';
     }
 
+    protected readonly cancelling = signal<ReadonlySet<string>>(new Set());
+
     protected canCancel(order: Order): boolean {
         return pickAt(order) > this.now;
     }
 
     protected async cancel(order: Order): Promise<void> {
-        await this.orderApi.delete(order._id);
-        this.orders.value.update((orders) => {
-            return orders.filter((o) => o._id !== order._id);
-        });
+        this.cancelling.update((ids) => new Set(ids).add(order._id));
+        try {
+            await this.orderApi.delete(order._id);
+            this.orders.value.update((orders) => {
+                return orders.filter((o) => o._id !== order._id);
+            });
+        } finally {
+            this.cancelling.update((ids) => {
+                const next = new Set(ids);
+                next.delete(order._id);
+                return next;
+            });
+        }
     }
 }

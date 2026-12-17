@@ -1,6 +1,7 @@
-import { HttpClient, httpResource, type HttpResourceRef } from '@angular/common/http';
+import { HttpClient, HttpContext, httpResource, type HttpResourceRef } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { type Result, toResult } from '@core/apis/result';
+import { SILENT } from '@core/interceptors/loading';
 import type { Car } from '@core/models/car';
 import type { CreateOrderBody, Order, UpdateOrderBody } from '@core/models/order';
 import { environment } from '@env/environment';
@@ -41,12 +42,13 @@ export class OrderApi {
         return toResult(this.http.patch<Order>(this.url, body), [404, 409]);
     }
 
-    delete(id: string): Promise<Result<void>> {
+    delete(id: string, { silent = false }: { silent?: boolean } = {}): Promise<Result<void>> {
         return toResult(
             this.http.delete<void>(this.url, {
                 body: {
                     _id: id,
                 },
+                context: new HttpContext().set(SILENT, silent),
             }),
             [404],
         );

@@ -10,6 +10,7 @@ import { CarCard } from '@features/auth/components/car-card/car-card';
 })
 export class AvailableCars {
     readonly orderId = input.required<string>();
+    readonly renting = input(false);
     readonly rent = output<Car>();
 
     private readonly orderApi = inject(OrderApi);

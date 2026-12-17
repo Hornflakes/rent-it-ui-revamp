@@ -12,6 +12,7 @@ import {
 } from '@angular/router';
 import { UserApi } from '@core/apis/user';
 import { authInterceptor } from '@core/interceptors/auth';
+import { loadingInterceptor } from '@core/interceptors/loading';
 import { Session } from '@core/services/session';
 import { routes } from './app.routes';
 
@@ -31,7 +32,7 @@ export const appConfig: ApplicationConfig = {
     providers: [
         provideBrowserGlobalErrorListeners(),
         provideRouter(routes, withComponentInputBinding(), ...platformNavigation),
-        provideHttpClient(withInterceptors([authInterceptor])),
+        provideHttpClient(withInterceptors([loadingInterceptor, authInterceptor])),
         provideAppInitializer(restoreSession),
     ],
 };

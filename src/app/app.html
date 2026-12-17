@@ -5,3 +5,20 @@
     />
 }
 <router-outlet />
+
+@if (loading.shown()) {
+    <div
+        class="fixed inset-0 z-40 grid place-items-center bg-black/32 transition-opacity duration-200 starting:opacity-0"
+    >
+        <mat-progress-spinner
+            mode="indeterminate"
+            aria-hidden="true"
+            class="[--mat-progress-spinner-active-indicator-color:#f78b00]"
+        />
+    </div>
+}
+<p role="status" class="sr-only">
+    @if (loading.shown()) {
+        Se incarca…
+    }
+</p>

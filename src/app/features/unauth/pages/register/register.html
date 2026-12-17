@@ -64,7 +64,8 @@
 
         <button
             type="submit"
-            class="mt-10 cursor-pointer rounded border-2 border-[#0028e1] bg-[#0028e1] px-3 py-1.5 text-xl/normal text-white transition-colors duration-400 hover:bg-transparent hover:text-[#0028e1] focus-visible:ring-4 focus-visible:ring-[#0d6efd]/50 focus-visible:outline-none"
+            class="mt-10 cursor-pointer rounded border-2 border-[#0028e1] bg-[#0028e1] px-3 py-1.5 text-xl/normal text-white transition-colors duration-400 hover:bg-transparent hover:text-[#0028e1] focus-visible:ring-4 focus-visible:ring-[#0d6efd]/50 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-65"
+            [disabled]="form().submitting()"
         >
             Creeaza cont
         </button>

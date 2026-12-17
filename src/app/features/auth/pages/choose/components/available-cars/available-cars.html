@@ -6,7 +6,8 @@
                 <app-car-card [car]="car" [priority]="$first">
                     <button
                         type="button"
-                        class="cursor-pointer rounded border border-[#ffc107] bg-[#ffc107] px-3 py-1.5 text-xl/normal text-black transition-[background-color,border-color,box-shadow] duration-150 ease-in-out hover:border-[#ffc720] hover:bg-[#ffca2c] focus-visible:ring-4 focus-visible:ring-[#d9a406]/50 focus-visible:outline-none"
+                        class="cursor-pointer rounded border border-[#ffc107] bg-[#ffc107] px-3 py-1.5 text-xl/normal text-black transition-[background-color,border-color,box-shadow] duration-150 ease-in-out hover:border-[#ffc720] hover:bg-[#ffca2c] focus-visible:ring-4 focus-visible:ring-[#d9a406]/50 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-65"
+                        [disabled]="renting()"
                         (click)="rent.emit(car)"
                     >
                         Inchiriaza

@@ -187,7 +187,8 @@
 
             <button
                 type="submit"
-                class="relative mt-6 h-12 w-36 cursor-pointer rounded border-2 border-[#0028e1] bg-[#0028e1] px-3 py-1.5 text-xl/normal font-bold text-white transition-colors duration-400 hover:bg-transparent hover:text-[#0028e1] focus-visible:ring-4 focus-visible:ring-[#0d6efd]/50 focus-visible:outline-none"
+                class="relative mt-6 h-12 w-36 cursor-pointer rounded border-2 border-[#0028e1] bg-[#0028e1] px-3 py-1.5 text-xl/normal font-bold text-white transition-colors duration-400 hover:bg-transparent hover:text-[#0028e1] focus-visible:ring-4 focus-visible:ring-[#0d6efd]/50 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-65"
+                [disabled]="form().submitting()"
             >
                 <svg
                     aria-hidden="true"

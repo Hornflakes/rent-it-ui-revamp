@@ -35,7 +35,8 @@
                         @if (canCancel(order)) {
                             <button
                                 type="button"
-                                class="cursor-pointer self-start rounded border border-[#dc3545] bg-[#dc3545] px-3 py-1.5 text-xl/normal text-white transition-[background-color,border-color,box-shadow] duration-150 ease-in-out hover:border-[#b02a37] hover:bg-[#bb2d3b] focus-visible:ring-4 focus-visible:ring-[#e15361]/50 focus-visible:outline-none"
+                                class="cursor-pointer self-start rounded border border-[#dc3545] bg-[#dc3545] px-3 py-1.5 text-xl/normal text-white transition-[background-color,border-color,box-shadow] duration-150 ease-in-out hover:border-[#b02a37] hover:bg-[#bb2d3b] focus-visible:ring-4 focus-visible:ring-[#e15361]/50 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-65"
+                                [disabled]="cancelling().has(order._id)"
                                 (click)="cancel(order)"
                             >
                                 Anuleaza

@@ -2,7 +2,7 @@
     <h1 class="my-[0.67em] text-center text-5xl/[1.2]">Alege masina</h1>
 
     @if (order(); as order) {
-        <app-available-cars [orderId]="order._id" (rent)="rent($event)" />
+        <app-available-cars [orderId]="order._id" [renting]="renting()" (rent)="rent($event)" />
     } @else if (orders.hasValue() && !orders.isLoading()) {
         <p class="text-center text-[1.75rem]/normal">
             Comanda nu exista.

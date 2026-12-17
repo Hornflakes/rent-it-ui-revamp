@@ -1,4 +1,12 @@
-import { Component, computed, inject, input, type OnDestroy, viewChild } from '@angular/core';
+import {
+    Component,
+    computed,
+    inject,
+    input,
+    type OnDestroy,
+    signal,
+    viewChild,
+} from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { OrderApi } from '@core/apis/order';
 import type { Car } from '@core/models/car';
@@ -28,13 +36,15 @@ export class Choose implements OnDestroy {
         return this.orders.value().find((order) => order._id === this.id());
     });
 
+    protected readonly renting = signal(false);
+
     ngOnDestroy(): void {
         const order = this.order();
         if (!order || order.carId) {
             return;
         }
 
-        void this.orderApi.delete(order._id);
+        void this.orderApi.delete(order._id, { silent: true });
     }
 
     protected async rent(car: Car): Promise<void> {
@@ -43,25 +53,30 @@ export class Choose implements OnDestroy {
             return;
         }
 
-        const res = await this.orderApi.update({ _id: order._id, carId: car._id });
+        this.renting.set(true);
+        try {
+            const res = await this.orderApi.update({ _id: order._id, carId: car._id });
 
-        if (!res.ok) {
-            if (res.error.status === 409) {
-                this.takenDialog().showModal();
-                this.availableCars()?.reload();
-            } else {
-                this.missingDialog().showModal();
-                this.orders.reload();
+            if (!res.ok) {
+                if (res.error.status === 409) {
+                    this.takenDialog().showModal();
+                    this.availableCars()?.reload();
+                } else {
+                    this.missingDialog().showModal();
+                    this.orders.reload();
+                }
+                return;
             }
-            return;
-        }
 
-        const rented = res.value;
-        this.orders.value.update((orders) => {
-            return orders.map((o) => {
-                return o._id === rented._id ? rented : o;
+            const rented = res.value;
+            this.orders.value.update((orders) => {
+                return orders.map((o) => {
+                    return o._id === rented._id ? rented : o;
+                });
             });
-        });
-        await this.router.navigateByUrl('/home');
+            await this.router.navigateByUrl('/home');
+        } finally {
+            this.renting.set(false);
+        }
     }
 }

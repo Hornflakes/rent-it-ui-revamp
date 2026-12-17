@@ -95,8 +95,9 @@
             <li class="ml-6 leading-7">
                 <button
                     type="button"
-                    class="group block cursor-pointer py-2"
+                    class="group block cursor-pointer py-2 disabled:pointer-events-none disabled:opacity-65"
                     aria-label="Logout"
+                    [disabled]="loggingOut()"
                     (click)="logout()"
                 >
                     <svg
