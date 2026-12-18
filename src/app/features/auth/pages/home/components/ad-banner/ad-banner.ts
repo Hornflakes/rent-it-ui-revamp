@@ -24,18 +24,29 @@ const ads: AdItem[] = [
 @Component({
     selector: 'app-ad-banner',
     templateUrl: './ad-banner.html',
+    host: {
+        '(mouseenter)': 'hovered = true',
+        '(mouseleave)': 'hovered = false',
+    },
 })
 export class AdBanner {
     private readonly host = viewChild.required('host', { read: ViewContainerRef });
 
     private index = 0;
+    protected hovered = false;
 
     constructor() {
         let interval: ReturnType<typeof setInterval> | undefined;
 
         afterNextRender(() => {
+            const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
             this.show();
             interval = setInterval(() => {
+                if (this.hovered || reducedMotion.matches) {
+                    return;
+                }
+
                 this.index = (this.index + 1) % ads.length;
                 this.show();
             }, 3000);

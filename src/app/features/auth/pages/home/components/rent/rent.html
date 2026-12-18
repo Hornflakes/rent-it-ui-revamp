@@ -32,7 +32,7 @@
                     <select
                         id="pick-location"
                         [formField]="form.pickLocation"
-                        [attr.aria-invalid]="submitted() && form.pickLocation().invalid()"
+                        [aria-invalid]="submitted() && form.pickLocation().invalid()"
                         class="block h-12 w-full select-chevron rounded border border-[#ced4da] bg-white py-1.5 pr-9 pl-8 text-base/normal text-[#212529] transition-[border-color,box-shadow] duration-150 ease-in-out focus:border-[#86b7fe] focus:ring-4 focus:ring-[#0d6efd]/25 focus:outline-none aria-invalid:bg-[#f8d7da]"
                     >
                         @for (location of locations; track location) {
@@ -57,7 +57,7 @@
                     <select
                         id="pick-time"
                         [formField]="form.pickTime"
-                        [attr.aria-invalid]="submitted() && form.pickTime().invalid()"
+                        [aria-invalid]="submitted() && form.pickTime().invalid()"
                         class="block h-12 w-full select-chevron rounded border border-[#ced4da] bg-white py-1.5 pr-9 pl-8 text-base/normal text-[#212529] transition-[border-color,box-shadow] duration-150 ease-in-out focus:border-[#86b7fe] focus:ring-4 focus:ring-[#0d6efd]/25 focus:outline-none aria-invalid:bg-[#f8d7da]"
                     >
                         @for (time of times; track time) {
@@ -86,7 +86,7 @@
                         [formField]="form.pickDate"
                         [matDatepicker]="pickPicker"
                         [min]="today"
-                        [attr.aria-invalid]="submitted() && form.pickDate().invalid()"
+                        [aria-invalid]="submitted() && form.pickDate().invalid()"
                         (click)="pickPicker.open()"
                         (dateChange)="adjustLeaveDate()"
                         class="block h-12 w-full cursor-pointer rounded border border-[#ced4da] bg-white py-1.5 pr-3 pl-9 text-base/normal text-[#212529] transition-[border-color,box-shadow] duration-150 ease-in-out focus:border-[#86b7fe] focus:ring-4 focus:ring-[#0d6efd]/25 focus:outline-none aria-invalid:bg-[#f8d7da]"
@@ -109,7 +109,7 @@
                     <select
                         id="leave-location"
                         [formField]="form.leaveLocation"
-                        [attr.aria-invalid]="submitted() && form.leaveLocation().invalid()"
+                        [aria-invalid]="submitted() && form.leaveLocation().invalid()"
                         class="block h-12 w-full select-chevron rounded border border-[#ced4da] bg-white py-1.5 pr-9 pl-8 text-base/normal text-[#212529] transition-[border-color,box-shadow] duration-150 ease-in-out focus:border-[#86b7fe] focus:ring-4 focus:ring-[#0d6efd]/25 focus:outline-none aria-invalid:bg-[#f8d7da]"
                     >
                         @for (location of locations; track location) {
@@ -134,7 +134,7 @@
                     <select
                         id="leave-time"
                         [formField]="form.leaveTime"
-                        [attr.aria-invalid]="submitted() && form.leaveTime().invalid()"
+                        [aria-invalid]="submitted() && form.leaveTime().invalid()"
                         class="block h-12 w-full select-chevron rounded border border-[#ced4da] bg-white py-1.5 pr-9 pl-8 text-base/normal text-[#212529] transition-[border-color,box-shadow] duration-150 ease-in-out focus:border-[#86b7fe] focus:ring-4 focus:ring-[#0d6efd]/25 focus:outline-none aria-invalid:bg-[#f8d7da]"
                     >
                         @for (time of times; track time) {
@@ -163,7 +163,7 @@
                         [formField]="form.leaveDate"
                         [matDatepicker]="leavePicker"
                         [min]="form.pickDate().value()"
-                        [attr.aria-invalid]="submitted() && form.leaveDate().invalid()"
+                        [aria-invalid]="submitted() && form.leaveDate().invalid()"
                         (click)="leavePicker.open()"
                         class="block h-12 w-full cursor-pointer rounded border border-[#ced4da] bg-white py-1.5 pr-3 pl-9 text-base/normal text-[#212529] transition-[border-color,box-shadow] duration-150 ease-in-out focus:border-[#86b7fe] focus:ring-4 focus:ring-[#0d6efd]/25 focus:outline-none aria-invalid:bg-[#f8d7da]"
                     />

@@ -15,31 +15,7 @@ import { MatDatepicker, MatDatepickerInput } from '@angular/material/datepicker'
 import { Router } from '@angular/router';
 import { OrderApi } from '@core/apis/order';
 import type { CreateOrderBody } from '@core/models/order';
-import { toDateString } from '@utils/date';
-
-const startOfDay = (days = 0): Date => {
-    const date = new Date();
-    date.setHours(0, 0, 0, 0);
-    date.setDate(date.getDate() + days);
-    return date;
-};
-
-const atTime = (date: Date, time: string): Date => {
-    const [hours = 0, minutes = 0] = time.split(':').map(Number);
-    const dateTime = new Date(date);
-    dateTime.setHours(hours, minutes, 0, 0);
-    return dateTime;
-};
-
-const buildTimes = (): readonly string[] => {
-    const opts: string[] = [];
-    for (let minutes = 6 * 60; minutes <= 21 * 60 + 30; minutes += 30) {
-        const hours = String(Math.floor(minutes / 60)).padStart(2, '0');
-        const mins = String(minutes % 60).padStart(2, '0');
-        opts.push(`${hours}:${mins}`);
-    }
-    return opts;
-};
+import { atTime, buildTimes, startOfDay, toDateString } from '@utils/date';
 
 type Model = Omit<CreateOrderBody, 'pickDate' | 'leaveDate' | 'description'> & {
     pickDate: Date;

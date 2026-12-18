@@ -5,18 +5,7 @@ import { OrderApi } from '@core/apis/order';
 import type { Order } from '@core/models/order';
 import { Session } from '@core/services/session';
 import { ResourceError } from '@shared/components/resource-error/resource-error';
-
-const toLocalTime = (isoDate: string, time: string): number => {
-    return new Date(`${isoDate.slice(0, 10)}T${time}`).getTime();
-};
-
-const pickAt = (order: Order): number => {
-    return toLocalTime(order.pickDate, order.pickTime);
-};
-
-const leaveAt = (order: Order): number => {
-    return toLocalTime(order.leaveDate, order.leaveTime);
-};
+import { leaveAt, pickAt } from '@utils/date';
 
 @Component({
     imports: [DatePipe, ResourceError],
