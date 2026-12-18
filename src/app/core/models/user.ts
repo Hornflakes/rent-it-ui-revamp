@@ -5,6 +5,10 @@ export type LoginBody = {
 
 export type RegisterBody = LoginBody;
 
+export type UsernameExistsRes = {
+    exists: boolean;
+};
+
 export type AuthRes = {
     accessToken: string;
 };

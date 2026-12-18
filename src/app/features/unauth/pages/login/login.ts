@@ -1,4 +1,4 @@
-import { Component, inject, signal, viewChild } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import {
     type FieldTree,
     form,
@@ -12,7 +12,6 @@ import { Router, RouterLink } from '@angular/router';
 import { UserApi } from '@core/apis/user';
 import type { LoginBody } from '@core/models/user';
 import { Session } from '@core/services/session';
-import { ErrorDialog } from '@shared/components/error-dialog/error-dialog';
 import { UnauthLayout } from '@features/unauth/components/unauth-layout/unauth-layout';
 
 type Model = LoginBody;
@@ -28,7 +27,7 @@ const rules = schema<Model>((path) => {
 });
 
 @Component({
-    imports: [UnauthLayout, FormField, FormRoot, RouterLink, ErrorDialog],
+    imports: [UnauthLayout, FormField, FormRoot, RouterLink],
     selector: 'app-login',
     templateUrl: './login.html',
 })
@@ -36,8 +35,6 @@ export class Login {
     private readonly userApi = inject(UserApi);
     private readonly session = inject(Session);
     private readonly router = inject(Router);
-
-    private readonly errorDialog = viewChild.required(ErrorDialog);
 
     private readonly model = signal<Model>(initialModel);
     protected readonly submitted = signal(false);
@@ -53,9 +50,7 @@ export class Login {
         const res = await this.userApi.login(body);
 
         if (!res.ok) {
-            this.form().reset(initialModel);
-            this.errorDialog().showModal();
-            return;
+            return { kind: 'invalidCredentials', message: 'Combinatie nume parola invalida' };
         }
 
         this.session.token.set(res.value.accessToken);

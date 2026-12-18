@@ -1,3 +1,4 @@
+import { NgOptimizedImage } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import {
     type FieldTree,
@@ -9,8 +10,7 @@ import {
     type TreeValidationResult,
     validate,
 } from '@angular/forms/signals';
-import { NgOptimizedImage } from '@angular/common';
-import { MAT_DATE_LOCALE, provideNativeDateAdapter } from '@angular/material/core';
+import { provideNativeDateAdapter } from '@angular/material/core';
 import { MatDatepicker, MatDatepickerInput } from '@angular/material/datepicker';
 import { Router } from '@angular/router';
 import { OrderApi } from '@core/apis/order';
@@ -52,13 +52,7 @@ const rules = schema<Model>((path) => {
 
 @Component({
     imports: [FormField, FormRoot, MatDatepicker, MatDatepickerInput, NgOptimizedImage],
-    providers: [
-        provideNativeDateAdapter(),
-        {
-            provide: MAT_DATE_LOCALE,
-            useValue: 'ro-RO',
-        },
-    ],
+    providers: [provideNativeDateAdapter()],
     selector: 'app-rent',
     templateUrl: './rent.html',
 })

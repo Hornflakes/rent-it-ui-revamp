@@ -1,4 +1,4 @@
-import { Component, inject, signal, viewChild } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import {
     type FieldTree,
     form,
@@ -11,23 +11,32 @@ import {
     schema,
     type TreeValidationResult,
     validate,
+    validateHttp,
 } from '@angular/forms/signals';
 import { Router, RouterLink } from '@angular/router';
-import { UserApi } from '@core/apis/user';
-import type { RegisterBody } from '@core/models/user';
+import { UserApi, usernameExistsRequest } from '@core/apis/user';
+import type { RegisterBody, UsernameExistsRes } from '@core/models/user';
 import { Session } from '@core/services/session';
-import { ErrorDialog } from '@shared/components/error-dialog/error-dialog';
 import { UnauthLayout } from '@features/unauth/components/unauth-layout/unauth-layout';
 
 type Model = RegisterBody & {
     repeatPassword: string;
 };
 
+const usernameTaken = { kind: 'taken', message: 'Contul exista deja' } as const;
+
 const rules = schema<Model>((path) => {
     required(path.username, { message: 'Baga numele' });
     pattern(path.username, /^[A-Za-z]*$/, { message: 'doar litere' });
     minLength(path.username, 3, { message: 'minim 3 caractere' });
     maxLength(path.username, 20, { message: 'maxim 20 caractere' });
+
+    validateHttp(path.username, {
+        request: (ctx) => usernameExistsRequest(ctx.value()),
+        debounce: 300,
+        onSuccess: (res: UsernameExistsRes) => (res.exists ? usernameTaken : undefined),
+        onError: () => undefined,
+    });
 
     required(path.password, { message: 'Baga parola' });
     pattern(path.password, /[a-z]/, { message: '1 litera mica' });
@@ -45,7 +54,7 @@ const rules = schema<Model>((path) => {
 });
 
 @Component({
-    imports: [UnauthLayout, FormField, FormRoot, RouterLink, ErrorDialog],
+    imports: [UnauthLayout, FormField, FormRoot, RouterLink],
     selector: 'app-register',
     templateUrl: './register.html',
 })
@@ -53,8 +62,6 @@ export class Register {
     private readonly userApi = inject(UserApi);
     private readonly session = inject(Session);
     private readonly router = inject(Router);
-
-    private readonly errorDialog = viewChild.required(ErrorDialog);
 
     private readonly model = signal<Model>({
         username: '',
@@ -78,8 +85,7 @@ export class Register {
 
         const res = await this.userApi.register(body);
         if (!res.ok) {
-            this.errorDialog().showModal();
-            return;
+            return { ...usernameTaken, fieldTree: f.username };
         }
 
         this.session.token.set(res.value.accessToken);

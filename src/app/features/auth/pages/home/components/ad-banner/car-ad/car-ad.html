@@ -1,4 +1,6 @@
 @let ad = data();
 
 <img class="w-full" width="933" height="700" [ngSrc]="ad.image" [alt]="ad.name" />
-<p class="bg-[#0d6efd] py-4 text-center text-xl/normal uppercase">{{ ad.name }} {{ ad.price }}</p>
+<p class="bg-[#0d6efd] py-4 text-center text-xl/normal uppercase">
+    {{ ad.name }} {{ ad.price | currency: 'EUR' : 'symbol-narrow' : '1.0-0' }}
+</p>

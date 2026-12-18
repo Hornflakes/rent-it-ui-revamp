@@ -58,14 +58,19 @@
         N-ai cont? Fa-ti!
     </a>
 
-    @if (submitted() && form().invalid()) {
-        @let usernameErrors = form.username().errors();
-        @let passwordErrors = form.password().errors();
+    @let formErrors = form().errors();
+    @let usernameErrors = form.username().errors();
+    @let passwordErrors = form.password().errors();
 
+    @if ((submitted() && form().invalid()) || formErrors.length) {
         <div
             role="alert"
             class="mt-4 mb-4 rounded border border-[#f5c2c7] bg-[#f8d7da] p-4 text-xl/normal text-[#842029]"
         >
+            @for (error of formErrors; track $index) {
+                <p>{{ error.message }}</p>
+            }
+
             @if (usernameErrors.length && passwordErrors.length) {
                 <p>Baga numele si parola</p>
             } @else {
@@ -78,6 +83,4 @@
             }
         </div>
     }
-
-    <app-error-dialog message="Combinatie nume parola invalida" />
 </app-unauth-layout>

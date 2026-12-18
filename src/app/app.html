@@ -9,6 +9,7 @@
 @if (loading.shown()) {
     <div
         class="fixed inset-0 z-40 grid place-items-center bg-black/32 transition-opacity duration-200 starting:opacity-0"
+        animate.leave="pointer-events-none opacity-0"
     >
         <mat-progress-spinner
             mode="indeterminate"
@@ -27,6 +28,7 @@
     @if (errorToast.shown()) {
         <div
             class="flex items-center gap-4 rounded border border-[#f5c2c7] bg-[#f8d7da] py-3 pr-3 pl-4 text-xl/normal text-[#842029] shadow-[0_0.5rem_1rem_rgb(0_0_0/0.15)] transition-[opacity,translate] duration-200 starting:translate-y-2 starting:opacity-0"
+            animate.leave="translate-y-2 opacity-0"
         >
             <p>Ceva n-a mers. Incearca din nou.</p>
             <button

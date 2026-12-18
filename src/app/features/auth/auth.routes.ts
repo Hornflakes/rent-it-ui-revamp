@@ -13,12 +13,13 @@ export const routes: Routes = [
             { path: '', redirectTo: 'home', pathMatch: 'full' },
             {
                 path: 'home',
+                title: 'Acasa | rent.it',
                 loadComponent: () => import('@features/auth/pages/home/home').then((m) => m.Home),
             },
-            { path: 'choose/:id', component: Choose },
-            { path: 'about', component: About },
-            { path: 'contact', component: Contact },
-            { path: 'account', component: Account },
+            { path: 'choose/:id', title: 'Alege masina | rent.it', component: Choose },
+            { path: 'about', title: 'Despre noi | rent.it', component: About },
+            { path: 'contact', title: 'Contact | rent.it', component: Contact },
+            { path: 'account', title: 'Contul meu | rent.it', component: Account },
         ],
     },
 ];
